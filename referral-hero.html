@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Реферальная программа</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, sans-serif;
+        color: white;
+        font-optical-sizing: none;
+      }
+      main {
+        background: linear-gradient(
+          215.48deg,
+          #8f9bf8 13.866%,
+          #0444c3 63.508%
+        );
+        border-radius: 0 0 48px 48px;
+        overflow: hidden;
+      }
+      .wrap {
+        max-width: 1360px;
+        margin: auto;
+        padding: 48px 32px 16px;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font: 14px/20px Inter, sans-serif;
+      }
+      nav span {
+        opacity: 0.5;
+      }
+      nav img {
+        width: 16px;
+      }
+      section {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      article {
+        width: min(600px, 52%);
+        padding: 32px 0;
+      }
+      h1 {
+        font-size: clamp(32px, 4.95vw, 60px);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        margin: 0;
+        font-weight: 600;
+      }
+      p {
+        font-size: 20px;
+        line-height: 1.4;
+        color: #ffffffbf;
+        margin: 24px 0 40px;
+      }
+      button {
+        font: 600 18px/26px Inter, sans-serif;
+        border: none;
+        background: white;
+        color: #2d65ad;
+        border-radius: 64px;
+        padding: 16px 24px;
+        box-shadow: 0 1px 2px #0a0d120d;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      button:hover {
+        background: #edf4ff;
+      }
+      figure {
+        width: min(44%, 500px);
+        aspect-ratio: 1;
+        position: relative;
+        margin: 0;
+        pointer-events: none;
+        user-select: none;
+      }
+      i,
+      b,
+      figure img {
+        position: absolute;
+        display: block;
+      } /* Слои иллюстрации */
+      i {
+        inset: 0;
+        translate: calc(var(--x, 0px) * var(--depth))
+          calc(var(--y, 0px) * var(--depth));
+      }
+      b {
+        inset: 0;
+      }
+      figure img {
+        width: 100%;
+        height: 100%;
+      }
+      .plus {
+        left: 7.6%;
+        top: 27%;
+        width: 38%;
+        height: 38%;
+        overflow: hidden;
+      }
+      .plus img {
+        width: 374.92%;
+        height: 374.92%;
+        left: -21.85%;
+        top: -137.51%;
+      }
+      .person {
+        left: 11.8%;
+        top: 7.4%;
+        width: 80%;
+        height: 80%;
+        overflow: hidden;
+      }
+      .person img {
+        width: 134.25%;
+        height: 134.25%;
+        left: -26.5%;
+        top: -16.75%;
+      }
+      .hand {
+        left: 51.8%;
+        top: 51.2%;
+        width: 40%;
+        height: 40%;
+        transform-origin: 70% 85%;
+      }
+      .back {
+        width: 100.508%;
+        height: 46.404%;
+        left: -1.18%;
+        top: 29.72%;
+        rotate: 19.31deg;
+      }
+      .front {
+        width: 110.2%;
+        height: 43.8%;
+        left: -6%;
+        top: 47.6%;
+      }
+      .star {
+        width: 8.335%;
+        height: 8.335%;
+        left: 86.18%;
+        top: 47.95%;
+        rotate: 54deg;
+      }
+      /* Анимация */
+      @media (prefers-reduced-motion: no-preference) {
+        i {
+          animation: enter 0.88s cubic-bezier(0.2, 0.85, 0.26, 1.17)
+            var(--delay) backwards;
+        }
+        .plus {
+          animation: float 5s ease-in-out infinite;
+        }
+        .person {
+          animation: float 6s -3s ease-in-out infinite;
+        }
+        .hand {
+          animation: approve 4.6s 1s infinite;
+        }
+        .star {
+          animation: shine 4.6s 0.9s infinite;
+        }
+        @keyframes enter {
+          from {
+            opacity: 0;
+            transform: translateY(24px) scale(0.82);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+        @keyframes float {
+          50% {
+            transform: translateY(-2.8%);
+          }
+        }
+        @keyframes approve {
+          0%,
+          38%,
+          100% {
+            transform: none;
+          }
+          15% {
+            transform: translateY(-6%) rotate(-9deg);
+          }
+          26% {
+            transform: rotate(3deg);
+          }
+        }
+        @keyframes shine {
+          0%,
+          15% {
+            transform: scale(1);
+          }
+          25% {
+            transform: scale(0.52) rotate(26deg);
+          }
+          39% {
+            transform: scale(1.18) rotate(90deg);
+          }
+          55%,
+          100% {
+            transform: rotate(90deg);
+          }
+        }
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          padding: 26px 6vw 0;
+        }
+        section {
+          flex-direction: column;
+          gap: 0;
+        }
+        article {
+          width: 100%;
+          padding: 36px 0 0;
+        }
+        h1 {
+          font-size: min(9.3vw, 48px);
+        }
+        p {
+          font-size: 17px;
+          margin: 18px 0 24px;
+        }
+        figure {
+          width: min(86vw, 390px);
+        }
+        nav {
+          font-size: 12px;
+          gap: 5px;
+        }
+        main {
+          border-radius: 0 0 32px 32px;
+        }
+        button {
+          font-size: 16px;
+          padding: 12px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="wrap">
+        <nav>
+          <img src="src/house.svg" alt="" /><span>Главная</span
+          ><img src="src/chevron-right.svg" alt="" />Реферальная программа
+        </nav>
+        <section>
+          <article>
+            <h1>Зарабатывайте<br />на рекомендациях</h1>
+            <p>
+              Рассказывайте новым клиентам о наших услугах и зарабатывайте
+              от 30 000 рублей от их оплат
+            </p>
+            <button type="button">Стать партнером</button>
+          </article>
+          <figure aria-hidden="true">
+            <i style="--depth: -0.8; --delay: 0.16s"
+              ><b class="plus"><img src="src/plus.png" alt="" /></b
+            ></i>
+            <i style="--depth: 0.35; --delay: 0.28s"
+              ><img class="back" src="src/ellipse-back.svg" alt=""
+            /></i>
+            <i style="--depth: 0.7; --delay: 0s"
+              ><b class="person"><img src="src/person.png" alt="" /></b
+            ></i>
+            <i style="--depth: 1.65; --delay: 0.38s"
+              ><b class="hand"><img src="src/thumb-up.png" alt="" /></b
+            ></i>
+            <i style="--depth: 0.35; --delay: 0.28s"
+              ><img class="front" src="src/ellipse-front.svg" alt="" /><img
+                class="star"
+                src="src/star.svg"
+                alt=""
+            /></i>
+          </figure>
+        </section>
+      </div>
+    </main>
+    <script>
+      const hero = document.querySelector("main"),
+        art = hero.querySelector("figure"),
+        reduce = matchMedia("(prefers-reduced-motion: reduce)");
+      let x = 0,
+        y = 0,
+        tx = 0,
+        ty = 0,
+        frame;
+      // Плавно приближаем смещение к позиции курсора.
+      function move() {
+        x += (tx - x) * 0.095;
+        y += (ty - y) * 0.095;
+        art.style.setProperty("--x", x + "px");
+        art.style.setProperty("--y", y + "px");
+        frame =
+          Math.abs(tx - x) + Math.abs(ty - y) > 0.025
+            ? requestAnimationFrame(move)
+            : 0;
+      }
+      function target(a, b) {
+        tx = a;
+        ty = b;
+        if (!frame) move();
+      }
+      hero.onpointermove = (e) => {
+        if (reduce.matches || e.pointerType === "touch") return;
+        const r = hero.getBoundingClientRect();
+        target(
+          ((e.clientX - r.left) / r.width - 0.5) * 24,
+          ((e.clientY - r.top) / r.height - 0.5) * 18,
+        );
+      };
+      hero.onpointerleave = () => target(0, 0);
+      reduce.onchange = () => {
+        x = y = 0;
+        target(0, 0);
+      };
+    </script>
+  </body>
+</html>
