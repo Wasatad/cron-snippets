@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="551" height="219" viewBox="0 0 551 219" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ellipse_front" clip-path="url(#clip0_0_219)">
+<mask id="stroke0_0_219" fill="white">
+<path d="M512.998 109.687C491.811 170.154 368.467 181.971 237.501 136.081C106.536 90.1922 17.5425 3.97389 38.7295 -56.4925C59.9164 -116.959 183.26 -128.776 314.226 -82.8867C445.191 -36.9974 534.184 49.2209 512.998 109.687Z"/>
+</mask>
+<path id="ellipse" d="M512.998 109.687C491.811 170.154 368.467 181.971 237.501 136.081C106.536 90.1922 17.5425 3.97388 38.7295 -56.4925C59.9164 -116.959 183.26 -128.776 314.226 -82.8867C445.191 -36.9974 534.184 49.2209 512.998 109.687Z" stroke-width="2" stroke="white" mask="url(#stroke0_0_219)"/>
+</g>
+<defs>
+<clipPath id="clip0_0_219">
+<rect width="551" height="219" fill="white"/>
+</clipPath>
+</defs>
+</svg>
