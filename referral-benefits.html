@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Почему это выгодно — Реферальная программа</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: #f5f7fa;
+      color: #252b37;
+      font: 16px/24px Inter, Arial, sans-serif;
+      font-optical-sizing: none;
+    }
+    section { max-width: 1360px; margin: auto; padding: 112px 32px }
+    h2 { margin: 0 0 32px; font: 600 36px/44px Inter, Arial, sans-serif; letter-spacing: -.02em }
+    h3 { margin: 10px 0 6px; font-size: 20px; line-height: 28px; font-weight: 600 }
+    p { margin: 0; color: #717680 }
+    img { display: block }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px }
+    article { background: white; border-radius: 24px; overflow: hidden }
+    .copy { padding: 32px }
+    .income { grid-column: 1 / -1; display: flex; align-items: center }
+    .income .copy { flex: 1 }
+
+    .piggy {
+      isolation: isolate;
+      position: relative;
+      flex: none;
+      width: min(500px, 45%);
+      aspect-ratio: 500 / 280;
+      align-self: flex-end;
+      background: radial-gradient(ellipse 50% 90% at 50% 106%, #c5d9ff, transparent);
+    }
+    .pig { position: absolute; z-index: 2; width: 79%; left: 10.4%; top: 1.07% }
+    .coin { position: absolute; z-index: 1; width: 14% }
+    .left   { left: 16.2%; top: 6.43%; --x: 145%; --y: 130%; --period: 4.6s; --delay: 0s }
+    .right  { right: 10.8%; bottom: 7.5%; --x: -175%; --y: -65%; --period: 5.2s; --delay: .08s }
+    .top    { right: 20.4%; top: 3.93%; width: 10%; --x: -180%; --y: 220%; --period: 3.9s; --delay: .15s }
+    .bottom { left: 16.6%; bottom: 4.64%; width: 10.4%; --x: 210%; --y: -115%; --period: 4.3s; --delay: .2s }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .piggy:not(.active) .coin { opacity: 0 }
+      .active .coin {
+        animation: spread .85s cubic-bezier(.2,.8,.25,1.18) var(--delay) backwards,
+                   float var(--period) ease-in-out var(--delay) infinite;
+      }
+      .paused .coin { animation-play-state: paused }
+      @keyframes spread {
+        from { opacity: 0; transform: translate(var(--x), var(--y)) scale(.25) rotate(-65deg) }
+        45% { opacity: 1 }
+        to { transform: none }
+      }
+      @keyframes float {
+        25% { translate: 4% -11%; rotate: 8deg }
+        75% { translate: -4% 10%; rotate: -7deg }
+      }
+    }
+    @media (max-width: 900px) {
+      section { padding: 56px 20px }
+      .cards { grid-template-columns: 1fr; gap: 16px }
+      .copy { padding: 24px }
+      .income { flex-direction: column }
+      .piggy { width: min(500px, 100%); align-self: center }
+      h2 { font-size: 28px; line-height: 34px; margin-bottom: 24px }
+    }
+  </style>
+</head>
+<body>
+  <section>
+    <h2>Почему это выгодно</h2>
+    <div class="cards">
+      <article class="copy">
+        <img src="src/sales.png" alt="" width="76" height="76">
+        <h3>Мы берём на себя продажи</h3>
+        <p>Все переговоры, договоры и техническая работа — на нашей стороне. Вам не придётся ничего продавать или обслуживать.</p>
+      </article>
+      <article class="copy">
+        <img src="src/bonus.png" alt="" width="76" height="76">
+        <h3>Индивидуальные условия для активных партнёров</h3>
+        <p>Постоянные и крупные партнёры получают повышенные проценты, специальные бонусы и персональное сопровождение.</p>
+      </article>
+      <article class="income">
+        <div class="copy">
+          <img src="src/income.png" alt="" width="76" height="76">
+          <h3>Увеличение вашего дохода</h3>
+          <p>Каждая рекомендация — это дополнительный источник заработка, который не отвлекает от вашей основной работы.</p>
+        </div>
+        <div class="piggy" aria-hidden="true">
+          <img class="coin left" src="src/coin-left.png" alt="">
+          <img class="coin right" src="src/coin-right.png" alt="">
+          <img class="coin top" src="src/coin-top.png" alt="">
+          <img class="coin bottom" src="src/coin-bottom.png" alt="">
+          <img class="pig" src="src/pig.png" alt="">
+        </div>
+      </article>
+    </div>
+  </section>
+  <script>
+    const piggy = document.querySelector('.piggy');
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.3) piggy.classList.add('active');
+      piggy.classList.toggle('paused', !entry.isIntersecting);
+    }, { threshold: [0, 0.3] });
+    observer.observe(piggy);
+  </script>
+</body>
+</html>
