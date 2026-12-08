@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Начните зарабатывать с КРОН</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 48px clamp(16px, 4vw, 32px);
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    .banner {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      max-width: 1300px;
+      margin-inline: auto;
+      padding: 0 48px;
+      overflow: hidden;
+      border-radius: 32px;
+      color: #fff;
+      background: linear-gradient(106deg, #29239a 1.54%, #7d5add 66.03%);
+    }
+
+    .banner__copy {
+      flex: 1;
+      min-width: 0;
+      padding-block: 48px;
+    }
+
+    .banner__title {
+      margin: 0 0 8px;
+      font: 600 30px/38px Inter, system-ui, sans-serif;
+    }
+
+    .banner__description {
+      max-width: 800px;
+      margin: 0 0 16px;
+      color: rgb(255 255 255 / 75%);
+      font-size: 18px;
+      line-height: 26px;
+      text-wrap: pretty;
+    }
+
+    .banner__button {
+      min-width: 150px;
+      padding: 14px 24px;
+      border: 0;
+      border-radius: 64px;
+      background: #8052ff;
+      color: inherit;
+      font: 600 16px/24px Inter, system-ui, sans-serif;
+    }
+
+    .banner__art {
+      position: relative;
+      flex: none;
+      width: min(350px, 40%);
+      aspect-ratio: 350 / 250;
+    }
+
+    /* Координаты слоёв в системе 350 × 250 из макета. */
+    .icon {
+      position: absolute;
+      left: calc(var(--x) * 100% / 350);
+      top: calc(var(--y) * 100% / 250);
+      width: calc(var(--w) * 100% / 350);
+      height: calc(var(--h, var(--w)) * 100% / 250);
+    }
+
+    .thumb     { --x: 82.53;  --y: 17.32;  --w: 201.79; --lift: 3px; --tilt: 1deg; --period: 6.4s; }
+    .chat      { --x: 109.29; --y: 144.54; --w: 120.63; --h: 98.70; --delay: .09s; --lift: 4px; --tilt: -2deg; --period: 5.7s; }
+    .cursor    { --x: 268.01; --y: 157.31; --w: 62.36;  --h: 53.93; --delay: .24s; --tilt: -3deg; --period: 5.2s; }
+    .heart-b   { --x: 290.43; --y: 96.97;  --w: 42.14;  --delay: .35s; --tilt: 5deg; --period: 4.4s; }
+    .bolt      { --x: 267.84; --y: 6.80;   --w: 74.16;  --delay: .29s; --tilt: -3deg; --period: 5.8s; }
+    .sphere    { --x: 237.16; --y: 44.52;  --w: 20.23;  --delay: .41s; --lift: 4px; --tilt: 0deg; --period: 3.9s; }
+    .rocket    { --x: 13.51;  --y: 148.72; --w: 80.06;  --delay: .18s; --tilt: -4deg; --period: 5.4s; }
+    .magnifier { --x: 13.00;  --y: 53.83;  --w: 75.85;  --delay: .15s; --period: 5.1s; }
+    .heart-a   { --x: 100.98; --y: 17.42;  --w: 37.08;  --delay: .32s; --tilt: -5deg; --period: 4.7s; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .banner__art[data-motion="waiting"] .icon { opacity: 0; }
+
+      .banner__art[data-motion="running"] .icon,
+      .banner__art[data-motion="paused"] .icon {
+        --enter-duration: .72s;
+        animation:
+          appear var(--enter-duration) cubic-bezier(.2, .7, .25, 1) var(--delay, 0s) both,
+          float var(--period) ease-in-out calc(var(--enter-duration) + var(--delay, 0s)) infinite;
+      }
+
+      .banner__art[data-motion="paused"] .icon { animation-play-state: paused; }
+
+      @keyframes appear {
+        from { opacity: 0; translate: 0 12px; scale: .88; }
+        to   { opacity: 1; translate: 0 0; scale: 1; }
+      }
+
+      @keyframes float {
+        0%, 100% { transform: none; }
+        25% { transform: translate(2px, calc(-1 * var(--lift, 6px))) rotate(var(--tilt, 3deg)); }
+        75% { transform: translate(-2px, var(--lift, 6px)) rotate(calc(-1 * var(--tilt, 3deg))); }
+      }
+    }
+
+    @media (max-width: 760px) {
+      .banner {
+        flex-direction: column;
+        gap: 16px;
+        padding: 28px 24px 12px;
+        border-radius: 24px;
+      }
+
+      .banner__copy { width: 100%; padding: 0; }
+      .banner__title { font-size: 25px; line-height: 32px; }
+      .banner__description { font-size: 16px; line-height: 24px; }
+      .banner__art { width: min(350px, 100%); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="banner" aria-labelledby="banner-title">
+      <div class="banner__copy">
+        <h1 class="banner__title" id="banner-title">Начните зарабатывать с КРОН</h1>
+        <p class="banner__description">Присоединяйтесь к нашей реферальной программе и получайте выплаты за&nbsp;привлеченных клиентов</p>
+        <button class="banner__button" type="button">Оставить заявку</button>
+      </div>
+
+      <div class="banner__art" aria-hidden="true">
+        <img class="icon thumb" src="src/thumb_up.png" alt="">
+        <img class="icon chat" src="src/chat.png" alt="">
+        <img class="icon cursor" src="src/cursor.png" alt="">
+        <img class="icon heart-b" src="src/heart_2.png" alt="">
+        <img class="icon bolt" src="src/bolt.png" alt="">
+        <img class="icon sphere" src="src/sphere.png" alt="">
+        <img class="icon rocket" src="src/rocket.png" alt="">
+        <img class="icon magnifier" src="src/magnifier.png" alt="">
+        <img class="icon heart-a" src="src/heart_1.png" alt="">
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const art = document.querySelector('.banner__art');
+
+    if ('IntersectionObserver' in window) {
+      art.dataset.motion = 'waiting';
+      let started = false;
+
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio >= 0.2) started = true;
+        if (started) art.dataset.motion = entry.isIntersecting ? 'running' : 'paused';
+      }, { threshold: [0, 0.2] });
+
+      observer.observe(art);
+    }
+  </script>
+</body>
+</html>
