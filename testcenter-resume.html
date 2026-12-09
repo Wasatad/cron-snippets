@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3 тестирования программистов 1С</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 48px clamp(16px, 4vw, 32px);
+      font-family: Montserrat, system-ui, sans-serif;
+    }
+
+    .banner {
+      display: flex;
+      align-items: center;
+      max-width: 1278px;
+      min-height: 260px;
+      margin-inline: auto;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #9887ff;
+      color: white;
+    }
+
+    .banner__copy {
+      flex: 1;
+      min-width: 0;
+      padding: 48px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: 26px;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .banner__button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 25px;
+      border: 1px solid rgb(255 255 255 / 50%);
+      border-radius: 6px;
+      background: transparent;
+      color: inherit;
+      font: 600 18px/1.5 Montserrat, system-ui, sans-serif;
+      opacity: 1;
+    }
+
+    .art {
+      position: relative;
+      align-self: end;
+      flex: none;
+      width: min(590px, 46.17%);
+      aspect-ratio: 590 / 260;
+      overflow: hidden;
+      container-type: inline-size;
+    }
+
+    .stack {
+      /* Одна единица соответствует одному пикселю в иллюстрации Figma. */
+      --u: calc(100cqw / 590);
+      position: absolute;
+      inset: 0;
+    }
+
+    .sheet {
+      position: absolute;
+      left: calc((21.37 + var(--i) * 43.542) * var(--u));
+      top: calc((188.46 - var(--i) * 29.03) * var(--u));
+      width: calc(243.83 * var(--u));
+      height: calc(379.54 * var(--u));
+      border-radius: calc(16.69 * var(--u));
+      background: rgb(80 19 221 / 12%);
+      backdrop-filter: blur(calc(16.47 * var(--u)));
+      transform: matrix(.8660254, .5, 0, 1, 0, 0);
+      transform-origin: top left;
+    }
+
+    .resume {
+      position: absolute;
+      left: calc(151.58 * var(--u));
+      top: calc(28.89 * var(--u));
+      width: calc(212 * var(--u));
+      height: auto;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .art {
+        --sheet-duration: 600ms;
+        --sheet-stagger: 80ms;
+        --resume-delay: 120ms;
+        --resume-duration: 780ms;
+        --ease-out: cubic-bezier(.22, .72, .22, 1);
+      }
+
+      .art[data-motion="pending"] .stack { visibility: hidden; }
+
+      .art[data-motion="playing"] .sheet {
+        animation: sheet-in var(--sheet-duration) var(--ease-out)
+          calc((var(--wave-offset, 9) - var(--i)) * var(--sheet-stagger)) both;
+      }
+
+      /* Индекс 3 занят резюме, поэтому у передних листов задержка на шаг короче. */
+      .resume ~ .sheet { --wave-offset: 8; }
+
+      .art[data-motion="playing"] .resume {
+        animation: resume-up var(--resume-duration) var(--ease-out)
+          calc(8 * var(--sheet-stagger) + var(--sheet-duration) + var(--resume-delay)) both;
+      }
+
+      @keyframes sheet-in {
+        from { opacity: 0; translate: calc(32 * var(--u)) calc(110 * var(--u)); }
+        to { opacity: 1; translate: 0 0; }
+      }
+
+      @keyframes resume-up {
+        from { opacity: 0; translate: 0 calc(100 * var(--u)); }
+        to { opacity: 1; translate: 0 0; }
+      }
+    }
+
+    @media (max-width: 900px) {
+      .banner__copy { padding: 32px; }
+    }
+
+    @media (max-width: 680px) {
+      .banner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .banner__copy { padding: 28px 24px 12px; }
+      .art { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="banner" aria-labelledby="banner-title">
+      <div class="banner__copy">
+        <h1 id="banner-title">3 тестирования программистов 1С</h1>
+        <p>Используйте пакет для найма, оценки сотрудников и повторного тестирования без ограничения по сроку</p>
+        <button class="banner__button" type="button" disabled>
+          <img src="src/testcenter-cart.svg" width="20" height="20" alt="">
+          Купить
+        </button>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="stack">
+          <div class="sheet" style="--i: 9"></div>
+          <div class="sheet" style="--i: 8"></div>
+          <div class="sheet" style="--i: 7"></div>
+          <div class="sheet" style="--i: 6"></div>
+          <div class="sheet" style="--i: 5"></div>
+          <div class="sheet" style="--i: 4"></div>
+          <img class="resume" src="src/testcenter-resume.svg" width="212" height="232" alt="">
+          <div class="sheet" style="--i: 2"></div>
+          <div class="sheet" style="--i: 1"></div>
+          <div class="sheet" style="--i: 0"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const art = document.querySelector('.art');
+    const resume = art.querySelector('.resume');
+
+    // Запускаем волну после загрузки SVG.
+    art.dataset.motion = 'pending';
+    resume.decode().then(() => {
+      art.dataset.motion = 'playing';
+    }).catch(() => {
+      delete art.dataset.motion;
+    });
+  </script>
+</body>
+</html>
